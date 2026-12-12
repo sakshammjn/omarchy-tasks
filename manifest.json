@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "saksham.tasks",
+  "name": "Tasks",
+  "version": "1.0.0",
+  "author": "saksham",
+  "license": "MIT",
+  "description": "Your Google Tasks as a bar panel beside Wi-Fi and Bluetooth, synced both ways with your phone. Toggle with: omarchy-shell shell toggle saksham.tasks",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "TasksPanel.qml"
+  },
+  "barWidget": {
+    "displayName": "Tasks",
+    "description": "Google Tasks panel; shows how many are open",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

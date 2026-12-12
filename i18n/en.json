@@ -1,0 +1,84 @@
+{
+  "title": "Google Tasks",
+  "placeholder": "Add a task…",
+  "untitled": "(no title)",
+  "section.done": {
+    "one": "Completed · %1",
+    "other": "Completed · %1"
+  },
+  "due.today": "Today",
+  "due.tomorrow": "Tomorrow",
+  "due.yesterday": "Yesterday",
+  "due.none": "no date",
+  "sync.running": "Syncing…",
+  "sync.signingIn": "Waiting for the browser…",
+  "sync.offline": "Offline",
+  "sync.offlinePending": {
+    "one": "Offline · %1 change waiting",
+    "other": "Offline · %1 changes waiting"
+  },
+  "sync.pending": {
+    "one": "Sending %1 change…",
+    "other": "Sending %1 changes…"
+  },
+  "sync.error": "Sync failed",
+  "empty.title": "Nothing to do in %1",
+  "empty.detail": "Type above to add one.",
+  "empty.detailDone": "Press c to show what you have completed.",
+  "state.setup.title": "Connect Google Tasks",
+  "state.setup.detail": "Tasks syncs through your own Google Cloud OAuth client. Setting one up takes about three minutes, once; the button opens the guide in a terminal.",
+  "state.signedout.title": "Sign in to Google",
+  "state.signedout.detail": "Only access to Google Tasks is requested.",
+  "state.reauth.title": "Google signed you out",
+  "state.reauth.detail": "If this happens every week, publish your OAuth app (see the README).",
+  "state.signingIn.title": "Finish signing in in your browser",
+  "state.signingIn.detail": "This popup fills in once Google lets you back here.",
+  "state.loading.title": "Loading your tasks…",
+  "state.loading.detail": "",
+  "state.offline.title": "Can't reach Google",
+  "state.offline.detail": "Your changes are kept and sent when you are back online.",
+  "state.error.title": "Sync failed",
+  "state.error.detail": "",
+  "state.apiDisabled.detail": "The Google Tasks API is not enabled in your Cloud project. Enable it at console.cloud.google.com/apis/library/tasks.googleapis.com, then press Ctrl+R.",
+  "state.unknown.title": "Loading your tasks…",
+  "state.unknown.detail": "",
+  "confirm.delete": "Delete “%1”?",
+  "confirm.clear": {
+    "one": "Delete %1 completed task?",
+    "other": "Delete %1 completed tasks?"
+  },
+  "status.failed": "Couldn't do that: %1",
+  "status.syncFailed": "Sync failed: %1",
+  "status.emptyTitle": "A task needs a title",
+  "status.nothingToClear": "No completed tasks in this list",
+  "status.signedIn": "Signed in",
+  "status.signInFailed": "Sign-in didn't finish: %1",
+  "tooltip.open": {
+    "one": "%1 open task",
+    "other": "%1 open tasks"
+  },
+  "tooltip.overdue": {
+    "one": "%1 overdue",
+    "other": "%1 overdue"
+  },
+  "tooltip.today": {
+    "one": "%1 due today",
+    "other": "%1 due today"
+  },
+  "tooltip.offline": "Offline",
+  "tooltip.notConnected": "Tasks: not connected. Click to set up.",
+  "tooltip.reauth": "Tasks: Google signed you out. Click to sign in.",
+  "placeholder.edit": "Edit the task",
+  "meta.open": {
+    "one": "%1 open",
+    "other": "%1 open"
+  },
+  "action.sync": "Sync now",
+  "action.setup": "Set up",
+  "action.signIn": "Sign in with Google",
+  "action.retry": "Try again",
+  "keys.field": "Enter add · end with @today, @fri or @12-24 for a date · ↓ tasks · Esc close",
+  "keys.edit": "Enter save · Esc cancel · @date or @none changes the date",
+  "keys.list": "Space done · e edit · x delete · ←→ lists · c completed · C clear completed · a add",
+  "confirm.keys": "Enter or y deletes it from Google Tasks on every device · Esc keeps it"
+}
