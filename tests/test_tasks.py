@@ -31,6 +31,9 @@ class FakeGoogle:
         if not self.online:
             raise tasks.Offline("no network")
         if url == tasks.TOKEN_URL:
+            if form and form.get("grant_type") == "authorization_code":
+                self.token_form = dict(form)
+                return 200, {"access_token": "AT", "refresh_token": "NEW-RT", "expires_in": 3600}
             return 200, {"access_token": "AT", "expires_in": 3600}
         path = url[len(tasks.API):]
         self.calls.append((method, path.split("?")[0], body))
@@ -234,6 +237,71 @@ class Sync(Base):
         tasks.http = revoked
         self.assertEqual(tasks.sync()["status"], "reauth")
         self.assertEqual(self.cache()["status"], "reauth")
+
+
+class SignIn(Base):
+    def test_browser_round_trip_stores_refresh_token_and_syncs(self):
+        # A fake browser: instead of opening the consent page, it reads the
+        # redirect and state from the URL and calls back like Google would.
+        import threading
+        import urllib.parse
+        import urllib.request
+
+        tasks.forget_tokens()
+        seen = {}
+
+        class FakeBrowser:
+            def __init__(self, argv, **kwargs):
+                q = urllib.parse.parse_qs(urllib.parse.urlparse(argv[1]).query)
+                seen.update({k: v[0] for k, v in q.items()})
+                back = "%s/?code=CODE&state=%s" % (q["redirect_uri"][0], q["state"][0])
+                threading.Thread(target=lambda: urllib.request.urlopen(back, timeout=5).read()).start()
+
+        orig = tasks.subprocess.Popen
+        tasks.subprocess.Popen = FakeBrowser
+        try:
+            result = tasks.auth()
+        finally:
+            tasks.subprocess.Popen = orig
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(tasks.load_refresh_token(), "NEW-RT")
+        self.assertEqual(seen["scope"], tasks.SCOPE)
+        self.assertEqual(seen["code_challenge_method"], "S256")
+        self.assertTrue(seen["redirect_uri"].startswith("http://127.0.0.1:"))
+        self.assertEqual(self.google.token_form["code"], "CODE")
+        self.assertIn("code_verifier", self.google.token_form)
+        self.assertEqual(self.cache()["status"], "ok")
+
+    def test_wrong_state_is_ignored(self):
+        import threading
+        import urllib.error
+        import urllib.parse
+        import urllib.request
+
+        tasks.forget_tokens()
+        statuses = []
+
+        class ForgedThenReal:
+            def __init__(self, argv, **kwargs):
+                q = urllib.parse.parse_qs(urllib.parse.urlparse(argv[1]).query)
+                base = q["redirect_uri"][0]
+
+                def go():
+                    try:
+                        urllib.request.urlopen(base + "/?code=EVIL&state=wrong", timeout=5)
+                    except urllib.error.HTTPError as e:
+                        statuses.append(e.code)
+                    urllib.request.urlopen(base + "/?code=CODE&state=" + q["state"][0], timeout=5).read()
+                threading.Thread(target=go).start()
+
+        orig = tasks.subprocess.Popen
+        tasks.subprocess.Popen = ForgedThenReal
+        try:
+            self.assertTrue(tasks.auth()["ok"])
+        finally:
+            tasks.subprocess.Popen = orig
+        self.assertEqual(statuses, [400])
+        self.assertEqual(self.google.token_form["code"], "CODE")
 
 
 class Validation(unittest.TestCase):

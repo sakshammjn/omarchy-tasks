@@ -747,7 +747,7 @@ def b64url(raw):
 
 
 def auth(open_browser=True):
-    import http.server
+    import http.server as http_server  # not `import http.server`: that rebinds `http`, the request helper
     import urllib.parse
 
     client = load_client()
@@ -760,7 +760,7 @@ def auth(open_browser=True):
     state = secrets.token_urlsafe(24)
     result = {}
 
-    class Handler(http.server.BaseHTTPRequestHandler):
+    class Handler(http_server.BaseHTTPRequestHandler):
         def do_GET(self):
             params = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             if params.get("state", [""])[0] != state:
@@ -782,7 +782,7 @@ def auth(open_browser=True):
         def log_message(self, *args):
             pass
 
-    server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+    server = http_server.HTTPServer(("127.0.0.1", 0), Handler)
     server.timeout = 1
     redirect = "http://127.0.0.1:%d" % server.server_address[1]
     url = AUTH_URL + "?" + urllib.parse.urlencode({
