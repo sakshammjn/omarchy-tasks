@@ -1,3 +1,10 @@
 __pycache__/
 *.pyc
 node_modules/
+
+# Google OAuth credentials and tokens: never commit these
+client_secret*.json
+client.json
+*token*.json
+access.json
+refresh_token
