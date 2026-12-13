@@ -90,11 +90,11 @@ In `~/.config/omarchy/shell.json`, on the `saksham.tasks` bar entry:
 | Setting | Default | |
 | --- | --- | --- |
 | `refreshMinutes` | `10` | background pull interval; `0` turns background syncing off (the panel still syncs when opened) |
-| `showCount` | `true` | the open-task count next to the icon |
+| `showCount` | `false` | the open-task count next to the icon |
 
 ```bash
 omarchy bar set saksham.tasks refreshMinutes 5
-omarchy bar set saksham.tasks showCount false --json
+omarchy bar set saksham.tasks showCount true --json
 ```
 
 ## Command line

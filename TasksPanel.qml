@@ -17,7 +17,7 @@ import "Model.js" as Model
 // file only reads the cache and asks tasks.py to change things.
 //
 // shell.json settings: refreshMinutes (background pull, default 10, 0 = off)
-// and showCount (default true).
+// and showCount (default false).
 Panel {
   id: root
   moduleName: "saksham.tasks"
@@ -27,7 +27,7 @@ Panel {
   implicitHeight: button.implicitHeight
 
   readonly property int refreshMinutes: Math.max(0, Number(setting("refreshMinutes", 10)) || 0)
-  readonly property bool showCount: setting("showCount", true) !== false
+  readonly property bool showCount: setting("showCount", false) === true
 
   // ---- Data, as tasks.py last wrote it
   property var cache: null
